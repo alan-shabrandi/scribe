@@ -1,4 +1,4 @@
-
+```markdown
 <h1 align="center">Scribe</h1>
 
 <p align="center">
@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/github/license/alan-shabrandi/scribe?style=flat-square" alt="MIT License"/>
   <a href="https://marketplace.visualstudio.com/items?itemName=alan-shabrandi.scribe-vscode">
     <img src="https://img.shields.io/visual-studio-marketplace/v/alan-shabrandi.scribe-vscode?style=flat-square&label=VS%20Code%20Extension" alt="VS Code Marketplace Version"/>
-  </a>  
+  </a>
   <a href="https://github.com/alan-shabrandi/scribe/actions/workflows/ci.yml">
     <img
       src="https://github.com/alan-shabrandi/scribe/actions/workflows/ci.yml/badge.svg?branch=main"
@@ -29,7 +29,6 @@
       alt="Scribe Release Status"
     />
   </a>
-
 </p>
 
 <p align="center">
@@ -37,11 +36,41 @@
     VS Code Marketplace
   </a>
   ·
+  <a href="#demo">Demo</a>
+  ·
   <a href="#installation">Installation</a>
   ·
   <a href="#quick-start">Quick Start</a>
   ·
   <a href="#configuration">Configuration</a>
+</p>
+
+---
+
+## Demo
+
+### CLI Workflow
+
+Generate AI-powered commit messages directly from your terminal.
+
+<p align="center">
+  <img
+    src="docs/demo.gif"
+    alt="Scribe CLI generating and committing AI-powered Git messages"
+    width="850"
+  />
+</p>
+
+### Git Hook Integration
+
+Automatically generate commit messages as part of your Git workflow.
+
+<p align="center">
+  <img
+    src="docs/demo-hook.gif"
+    alt="Scribe Git hook integration with interactive commit selection"
+    width="850"
+  />
 </p>
 
 ---
@@ -69,6 +98,7 @@ Scribe integrates AI-powered commit generation into your existing development wo
 
 ## Table of Contents
 
+- [Demo](#demo)
 - [Features](#features)
 - [Architecture](#architecture)
 - [Installation](#installation)
@@ -95,7 +125,6 @@ Scribe integrates AI-powered commit generation into your existing development wo
 - Handles large diffs through chunking and summarization.
 - Can be used as both a CLI and Git hook.
 - Supports `.scribeignore` to skip custom files or patterns from diff analysis.
-
 
 ---
 
@@ -224,33 +253,6 @@ cd scribe
 go build -o scribe ./cmd/scribe
 ```
 
-
-## Demo
-
-### CLI Workflow
-
-Generate AI-powered commit messages directly from your terminal.
-
-<p align="center">
-  <img
-    src="docs/demo.gif"
-    alt="Scribe CLI generating and committing AI-powered Git messages"
-    width="850"
-  />
-</p>
-
-### Git Hook Integration
-
-Automatically generate commit messages as part of your Git workflow.
-
-<p align="center">
-  <img
-    src="docs/demo-hook.gif"
-    alt="Scribe Git hook integration with interactive commit selection"
-    width="850"
-  />
-</p>
-
 ## Quick Start
 
 ### 1. Configure your AI provider
@@ -349,11 +351,11 @@ scribe config show
 
 Scribe keeps API keys in your operating system's native credential store instead of in plaintext:
 
-| Platform | Store                                        |
-| -------- | -------------------------------------------- |
-| macOS    | Keychain                                     |
-| Windows  | Credential Manager                           |
-| Linux    | Secret Service (GNOME Keyring, KWallet, ...) |
+| Platform | Store |
+| -------- | ----- |
+| macOS | Keychain |
+| Windows | Credential Manager |
+| Linux | Secret Service (GNOME Keyring, KWallet, ...) |
 
 `scribe config set api_key` and `scribe init` write there by default. Keys are stored per provider under the entry name `scribe`, so keys for OpenAI, Claude, and Gemini can coexist, and switching `provider` picks up the matching key.
 
@@ -473,7 +475,7 @@ Issues and pull requests are welcome.
 
 If Scribe is useful to you, consider giving the repository a star.
 
-
 ## License
 
 Released under the MIT License.
+```
