@@ -82,45 +82,94 @@ Scribe integrates AI-powered commit generation into your existing development wo
 - Can be used as both a CLI and Git hook.
 - Supports `.scribeignore` to skip custom files or patterns from diff analysis.
 
+
 ## Installation
 
-### Pre-built binaries
+### Requirements
 
-Download the latest release from GitHub Releases.
+- Git
+- Go 1.25.5 or later (for Go installation and source builds)
 
-### Go
+### Option 1: Install with Go
 
 ```bash
 go install github.com/alan-shabrandi/scribe/cmd/scribe@latest
 ```
 
-### Build from source
+Make sure your Go binary directory is available in your system PATH.
+
+Verify installation:
+
+```bash
+scribe --help
+```
+
+### Option 2: Download a Pre-built Binary
+
+Download the latest release for your operating system and architecture:
+
+[**Download Scribe Releases**](https://github.com/alan-shabrandi/scribe/releases/latest)
+
+Available release targets include:
+
+- Linux: AMD64 / ARM64
+- Windows: AMD64 / ARM64
+- macOS: AMD64 / ARM64
+
+Extract the archive and make the `scribe` binary available in your PATH.
+
+### Option 3: Build from Source
 
 ```bash
 git clone https://github.com/alan-shabrandi/scribe.git
 cd scribe
+
 go build -o scribe ./cmd/scribe
 ```
 
 ## Quick Start
 
+### 1. Configure your AI provider
+
+For OpenAI:
+
 ```bash
 scribe config set provider openai
 scribe config set api_key YOUR_API_KEY
+```
 
+Scribe stores API keys in your operating system's native credential store by default.
+
+### 2. Stage your changes
+
+```bash
 git add .
+```
+
+### 3. Generate commit message suggestions
+
+```bash
 scribe generate
 ```
 
-The API key goes into your operating system's credential store rather than into `~/.scribe.yaml` — see [API Key Storage](#api-key-storage).
+Scribe analyzes your staged changes and generates commit message candidates.
 
-Scribe analyzes your staged changes and suggests commit message candidates.
+### 4. Copy the generated message
 
 ```bash
 scribe generate -c
 ```
 
-Generates a commit message and, once completed, automatically copies it to the user's clipboard.
+The `-c` flag automatically copies the generated commit message to your clipboard.
+
+### Supported Providers
+
+- OpenAI
+- Anthropic Claude
+- Google Gemini
+- Ollama
+
+For advanced provider configuration, see the [Configuration](#configuration) section.
 
 ## Configuration
 
