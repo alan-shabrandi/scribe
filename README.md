@@ -1,25 +1,58 @@
-# Scribe
 
-> _AI-powered Git Commit Assistant that generates meaningful commit messages from your staged changes using your preferred LLM._
-
-Generate commit messages from staged Git changes using OpenAI, Claude, Gemini, or Ollama.
+<h1 align="center">Scribe</h1>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Scribe Demo" width="850">
+  <strong>AI-Powered Git Commit Assistant</strong>
 </p>
+
+<p align="center">
+  Turn staged Git changes into clean, meaningful commit messages
+  using your preferred AI provider.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Go-CLI-00ADD8?style=flat-square&logo=go" alt="Go CLI"/>
+  <img src="https://img.shields.io/badge/AI-Multi--Provider-8A2BE2?style=flat-square" alt="Multi-provider AI"/>
+  <img src="https://img.shields.io/github/license/alan-shabrandi/scribe?style=flat-square" alt="MIT License"/>
+  <a href="https://marketplace.visualstudio.com/items?itemName=alan-shabrandi.scribe-vscode">
+    <img src="https://img.shields.io/visual-studio-marketplace/v/alan-shabrandi.scribe-vscode?style=flat-square&label=VS%20Code%20Extension" alt="VS Code Marketplace Version"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=alan-shabrandi.scribe-vscode">
+    VS Code Marketplace
+  </a>
+  ·
+  <a href="#installation">Installation</a>
+  ·
+  <a href="#quick-start">Quick Start</a>
+  ·
+  <a href="#configuration">Configuration</a>
+</p>
+
+---
 
 ## Overview
 
-Scribe fits into your existing Git workflow in different ways:
+Scribe integrates AI-powered commit generation into your existing development workflow.
 
-- **CLI** — Generate commit messages from any terminal.
-- **Git Hook** — Integrate with `git commit` and generate messages automatically.
-- **VS Code Extension** — Generate commit messages directly from the Source Control panel.
-- **Auto-Copy Setting** — Commit messages can be copied automatically to the clipboard so you can paste them manually.
+### Three Ways to Use Scribe
 
-The CLI is the core of the project, while the VS Code extension provides a native experience for VS Code users.
+| Interface | Description |
+|---|---|
+| CLI | Generate commit messages directly from your terminal |
+| Git Hook | Integrate AI-powered generation into your Git workflow |
+| VS Code Extension | Generate messages directly from the Source Control panel |
 
-👉 [Scribe on the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=alan-shabrandi.scribe-vscode)
+### Supported AI Providers
+
+- OpenAI
+- Anthropic Claude
+- Google Gemini
+- Ollama (local models)
+
+---
 
 ## Table of Contents
 
@@ -27,8 +60,6 @@ The CLI is the core of the project, while the VS Code extension provides a nativ
 - [Installation](#installation)
 - [Quick Start](#quick-start)
 - [Configuration](#configuration)
-- [Secret Scanning](#secret-scanning)
-- [API Key Storage](#api-key-storage)
 - [Usage](#usage)
 - [Git Hook Integration](#git-hook-integration)
 - [Ignoring Files](#ignoring-files)
@@ -36,6 +67,8 @@ The CLI is the core of the project, while the VS Code extension provides a nativ
 - [Project Structure](#project-structure)
 - [Contributing](#contributing)
 - [License](#license)
+
+---
 
 ## Features
 
