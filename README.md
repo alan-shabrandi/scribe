@@ -57,6 +57,7 @@ Scribe integrates AI-powered commit generation into your existing development wo
 ## Table of Contents
 
 - [Features](#features)
+- [Architecture](#architecture)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
 - [Configuration](#configuration)
@@ -82,6 +83,89 @@ Scribe integrates AI-powered commit generation into your existing development wo
 - Can be used as both a CLI and Git hook.
 - Supports `.scribeignore` to skip custom files or patterns from diff analysis.
 
+
+---
+
+## Architecture
+
+Scribe follows a modular architecture that separates user interfaces, Git operations, security, caching, diff processing, and LLM provider integrations.
+
+```mermaid
+flowchart TD
+    Developer["Developer"]
+
+    subgraph Interfaces["User Interfaces"]
+        CLI["Go CLI<br/>Cobra / Survey"]
+        Hook["Git Hook"]
+        VSCode["VS Code Extension"]
+    end
+
+    Developer --> CLI
+    Developer --> Hook
+    Developer --> VSCode
+
+    Hook --> Core["Scribe Core"]
+    CLI --> Core
+    VSCode --> Core
+
+    subgraph Processing["Core Processing Pipeline"]
+        Core --> Git["Git Integration<br/>Read Staged Diff"]
+        Git --> Ignore[".scribeignore<br/>File Filtering"]
+        Ignore --> Scanner{"Secret Scanner"}
+
+        Scanner -->|"Secrets detected"| Block["Block Request<br/>Mask Findings"]
+        Scanner -->|"Safe Diff"| Cache["SHA-256 Cache"]
+
+        Cache -->|"Cache Hit"| Cached["Reuse Cached Result"]
+        Cache -->|"Cache Miss"| Chunk["Diff Chunking<br/>& Summarization"]
+
+        Chunk --> Provider["LLM Provider Adapter"]
+        Provider --> Result["Commit Message Candidates"]
+        Result --> CacheStore["Cache Result"]
+    end
+
+    subgraph Providers["Supported LLM Providers"]
+        OpenAI["OpenAI"]
+        Claude["Anthropic Claude"]
+        Gemini["Google Gemini"]
+        Ollama["Ollama"]
+    end
+
+    Provider --> OpenAI
+    Provider --> Claude
+    Provider --> Gemini
+    Provider --> Ollama
+
+    OpenAI --> Result
+    Claude --> Result
+    Gemini --> Result
+    Ollama --> Result
+
+    Cached --> Output["Output / Clipboard"]
+    CacheStore --> Output
+
+    Output --> CLI
+    Output --> VSCode
+
+    subgraph Security["Configuration & Credentials"]
+        Config["~/.scribe.yaml<br/>Provider / Model / Style"]
+        Keyring["OS Credential Store"]
+        Env["Environment Variables"]
+    end
+
+    Config -.-> Core
+    Keyring -.-> Provider
+    Env -.-> Provider
+```
+
+### Architectural Highlights
+
+- **Security First:** Local secret scanning prevents detected credentials from being sent to external LLM providers.
+- **Provider Abstraction:** Supports multiple hosted and local LLM providers through a unified workflow.
+- **Efficient Processing:** SHA-256 caching avoids unnecessary repeated LLM requests for identical staged diffs.
+- **Large Diff Handling:** Chunking and summarization support large code changes.
+- **Developer Experience:** CLI, Git Hooks, and VS Code Extension provide multiple entry points.
+- **Secure Credentials:** API keys can be stored in native operating system credential stores.
 
 ## Installation
 
