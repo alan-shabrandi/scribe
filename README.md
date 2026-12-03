@@ -20,13 +20,13 @@
   <a href="https://github.com/alan-shabrandi/scribe/actions/workflows/ci.yml">
     <img
       src="https://github.com/alan-shabrandi/scribe/actions/workflows/ci.yml/badge.svg?branch=main"
-      alt="CI Status"
+      alt="Scribe CI Status"
     />
   </a>
   <a href="https://github.com/alan-shabrandi/scribe/actions/workflows/release.yml">
     <img
       src="https://github.com/alan-shabrandi/scribe/actions/workflows/release.yml/badge.svg"
-      alt="Release Status"
+      alt="Scribe Release Status"
     />
   </a>
 
@@ -472,6 +472,7 @@ scribe/
 Issues and pull requests are welcome.
 
 If Scribe is useful to you, consider giving the repository a star.
+
 
 ## License
 
