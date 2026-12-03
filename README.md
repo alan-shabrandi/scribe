@@ -1,4 +1,4 @@
-<h1 align="center">✍️ Scribe</h1>
+<h1 align="center">Scribe</h1>
 
 <p align="center">
   <strong>AI-Powered Git Commit Assistant</strong>
@@ -40,7 +40,7 @@
 
 ---
 
-## 🎬 Demo
+## Demo
 
 ### CLI Workflow
 
@@ -68,7 +68,7 @@ Automatically generate commit messages as part of your Git workflow.
 
 ---
 
-## 📖 Overview
+## Overview
 
 Scribe integrates AI-powered commit generation into your existing development workflow.
 
@@ -76,9 +76,9 @@ Scribe integrates AI-powered commit generation into your existing development wo
 
 | Interface | Description |
 | :--- | :--- |
-| 💻 **CLI** | Generate commit messages directly from your terminal |
-| 🪝 **Git Hook** | Integrate AI-powered generation into your Git workflow |
-| 🧩 **VS Code Extension** | Generate messages directly from the Source Control panel |
+| **CLI** | Generate commit messages directly from your terminal |
+| **Git Hook** | Integrate AI-powered generation into your Git workflow |
+| **VS Code Extension** | Generate messages directly from the Source Control panel |
 
 ### Supported AI Providers
 
@@ -91,44 +91,44 @@ Scribe integrates AI-powered commit generation into your existing development wo
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [Demo](#-demo)
-- [Overview](#-overview)
-- [Features](#-features)
-- [Architecture](#-architecture)
-- [Installation](#-installation)
-- [Quick Start](#-quick-start)
-- [Configuration](#-configuration)
+- [Demo](#demo)
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Configuration](#configuration)
   - [Secret Scanning](#secret-scanning)
   - [API Key Storage](#api-key-storage)
-- [Usage](#-usage)
-- [Git Hook Integration](#-git-hook-integration)
-- [Ignoring Files](#-ignoring-files)
-- [Performance](#-performance)
-- [Project Structure](#-project-structure)
-- [Contributing](#-contributing)
-- [License](#-license)
+- [Usage](#usage)
+- [Git Hook Integration](#git-hook-integration)
+- [Ignoring Files](#ignoring-files)
+- [Performance](#performance)
+- [Project Structure](#project-structure)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Description |
 | :--- | :--- |
-| 🤖 **Multi-provider** | Supports OpenAI, Claude, Gemini, and Ollama |
-| 🛡️ **Secret Scanner** | Detects accidentally staged API keys or credentials and blocks sending them to the LLM |
-| 🔐 **OS Keyring Integration** | Stores API keys in your OS credential store (macOS Keychain, Windows Credential Manager, Linux Secret Service) instead of plaintext files |
-| 🖥️ **Interactive CLI** | Built with Cobra and Survey |
-| 🎫 **Ticket detection** | Detects ticket IDs from branch names |
-| ⚡ **Smart caching** | SHA-256 caching for identical staged diffs |
-| 📦 **Large diff handling** | Chunking and summarization for big changes |
-| 🔌 **Flexible usage** | Works as a CLI, a Git hook, and a VS Code extension |
-| 🙈 **`.scribeignore`** | Skip custom files or patterns during diff analysis |
+| **Multi-provider** | Supports OpenAI, Claude, Gemini, and Ollama |
+| **Secret Scanner** | Detects accidentally staged API keys or credentials and blocks sending them to the LLM |
+| **OS Keyring Integration** | Stores API keys in your OS credential store (macOS Keychain, Windows Credential Manager, Linux Secret Service) instead of plaintext files |
+| **Interactive CLI** | Built with Cobra and Survey |
+| **Ticket detection** | Detects ticket IDs from branch names |
+| **Smart caching** | SHA-256 caching for identical staged diffs |
+| **Large diff handling** | Chunking and summarization for big changes |
+| **Flexible usage** | Works as a CLI, a Git hook, and a VS Code extension |
+| **`.scribeignore`** | Skip custom files or patterns during diff analysis |
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 Scribe follows a modular architecture that separates user interfaces, Git operations, security, caching, diff processing, and LLM provider integrations.
 
@@ -202,16 +202,16 @@ flowchart TD
 
 ### Architectural Highlights
 
-- 🛡️ **Security first:** Local secret scanning prevents detected credentials from being sent to external LLM providers.
-- 🔀 **Provider abstraction:** Multiple hosted and local LLM providers share a unified workflow.
-- ⚡ **Efficient processing:** SHA-256 caching avoids unnecessary repeated LLM requests for identical staged diffs.
-- 📦 **Large diff handling:** Chunking and summarization support large code changes.
-- 🧑‍💻 **Developer experience:** The CLI, Git hook, and VS Code extension provide multiple entry points.
-- 🔐 **Secure credentials:** API keys can be stored in native operating system credential stores.
+- **Security first:** Local secret scanning prevents detected credentials from being sent to external LLM providers.
+- **Provider abstraction:** Multiple hosted and local LLM providers share a unified workflow.
+- **Efficient processing:** SHA-256 caching avoids unnecessary repeated LLM requests for identical staged diffs.
+- **Large diff handling:** Chunking and summarization support large code changes.
+- **Developer experience:** The CLI, Git hook, and VS Code extension provide multiple entry points.
+- **Secure credentials:** API keys can be stored in native operating system credential stores.
 
 ---
 
-## 📦 Installation
+## Installation
 
 ### Requirements
 
@@ -232,7 +232,7 @@ scribe --help
 
 ### Option 2: Download a Pre-built Binary
 
-[**⬇️ Download the latest release**](https://github.com/alan-shabrandi/scribe/releases/latest)
+[**Download the latest release**](https://github.com/alan-shabrandi/scribe/releases/latest)
 
 | OS | Architectures |
 | :--- | :--- |
@@ -253,7 +253,7 @@ go build -o scribe ./cmd/scribe
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Configure your AI provider
 
@@ -291,11 +291,11 @@ scribe generate -c
 > The `-c` flag automatically copies the generated commit message to your clipboard.
 
 Supported providers: **OpenAI**, **Anthropic Claude**, **Google Gemini**, and **Ollama**.
-For advanced provider configuration, see [Configuration](#-configuration).
+For advanced provider configuration, see [Configuration](#configuration).
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 Configuration is stored in:
 
@@ -407,7 +407,7 @@ scribe config set api_key YOUR_API_KEY --plaintext
 
 ---
 
-## 🧭 Usage
+## Usage
 
 ### CLI
 
@@ -428,11 +428,11 @@ Install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/i
 | :--- | :--- |
 | Keyboard shortcut | `Ctrl+Alt+C` (`Cmd+Alt+C` on macOS) |
 | Source Control panel | Click the **Scribe** button |
-| Command Palette | `Ctrl+Shift+P` / `Cmd+Shift+P` → `Scribe: Generate Commit Message` |
+| Command Palette | `Ctrl+Shift+P` / `Cmd+Shift+P` then run `Scribe: Generate Commit Message` |
 
 ---
 
-## 🪝 Git Hook Integration
+## Git Hook Integration
 
 Install the hook:
 
@@ -448,7 +448,7 @@ scribe hook uninstall
 
 ---
 
-## 🙈 Ignoring Files
+## Ignoring Files
 
 Create a `.scribeignore` file in the root of your repository to exclude specific files or patterns from being processed by Scribe (similar to `.gitignore`):
 
@@ -461,7 +461,7 @@ vendor/
 
 ---
 
-## ⚡ Performance
+## Performance
 
 Scribe caches responses for identical staged diffs using SHA-256, reducing unnecessary LLM requests.
 
@@ -473,7 +473,7 @@ Cache location:
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```text
 scribe/
@@ -491,14 +491,14 @@ scribe/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Issues and pull requests are welcome.
 
-If Scribe is useful to you, consider giving the repository a ⭐.
+If Scribe is useful to you, consider giving the repository a star.
 
 ---
 
-## 📄 License
+## License
 
 Released under the [MIT License](LICENSE).
