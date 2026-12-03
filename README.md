@@ -1,52 +1,46 @@
-<h1 align="center">Scribe</h1>
+<h1 align="center">✍️ Scribe</h1>
 
 <p align="center">
   <strong>AI-Powered Git Commit Assistant</strong>
 </p>
 
 <p align="center">
-  Turn staged Git changes into clean, meaningful commit messages
+  Turn staged Git changes into clean, meaningful commit messages<br/>
   using your preferred AI provider.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Go-CLI-00ADD8?style=flat-square&logo=go" alt="Go CLI"/>
-  <img src="https://img.shields.io/badge/AI-Multi--Provider-8A2BE2?style=flat-square" alt="Multi-provider AI"/>
-  <img src="https://img.shields.io/github/license/alan-shabrandi/scribe?style=flat-square" alt="MIT License"/>
+  <a href="https://github.com/alan-shabrandi/scribe/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/alan-shabrandi/scribe/ci.yml?branch=main&style=flat-square&label=CI" alt="Scribe CI Status"/>
+  </a>
+  <a href="https://github.com/alan-shabrandi/scribe/actions/workflows/release.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/alan-shabrandi/scribe/release.yml?style=flat-square&label=Release" alt="Scribe Release Status"/>
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/alan-shabrandi/scribe?style=flat-square" alt="MIT License"/>
+  </a>
   <a href="https://marketplace.visualstudio.com/items?itemName=alan-shabrandi.scribe-vscode">
     <img src="https://img.shields.io/visual-studio-marketplace/v/alan-shabrandi.scribe-vscode?style=flat-square&label=VS%20Code%20Extension" alt="VS Code Marketplace Version"/>
   </a>
-  <a href="https://github.com/alan-shabrandi/scribe/actions/workflows/ci.yml">
-    <img
-      src="https://github.com/alan-shabrandi/scribe/actions/workflows/ci.yml/badge.svg?branch=main"
-      alt="Scribe CI Status"
-    />
-  </a>
-  <a href="https://github.com/alan-shabrandi/scribe/actions/workflows/release.yml">
-    <img
-      src="https://github.com/alan-shabrandi/scribe/actions/workflows/release.yml/badge.svg"
-      alt="Scribe Release Status"
-    />
-  </a>
+  <img src="https://img.shields.io/badge/Go-CLI-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go CLI"/>
+  <img src="https://img.shields.io/badge/AI-Multi--Provider-8A2BE2?style=flat-square" alt="Multi-provider AI"/>
 </p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=alan-shabrandi.scribe-vscode">
-    VS Code Marketplace
-  </a>
-  ·
-  <a href="#demo">Demo</a>
-  ·
-  <a href="#installation">Installation</a>
-  ·
-  <a href="#quick-start">Quick Start</a>
-  ·
-  <a href="#configuration">Configuration</a>
+  <a href="#-demo">Demo</a>
+  &nbsp;·&nbsp;
+  <a href="#-installation">Installation</a>
+  &nbsp;·&nbsp;
+  <a href="#-quick-start">Quick Start</a>
+  &nbsp;·&nbsp;
+  <a href="#-configuration">Configuration</a>
+  &nbsp;·&nbsp;
+  <a href="https://marketplace.visualstudio.com/items?itemName=alan-shabrandi.scribe-vscode">VS Code Marketplace</a>
 </p>
 
 ---
 
-## Demo
+## 🎬 Demo
 
 ### CLI Workflow
 
@@ -74,60 +68,67 @@ Automatically generate commit messages as part of your Git workflow.
 
 ---
 
-## Overview
+## 📖 Overview
 
 Scribe integrates AI-powered commit generation into your existing development workflow.
 
 ### Three Ways to Use Scribe
 
 | Interface | Description |
-|---|---|
-| CLI | Generate commit messages directly from your terminal |
-| Git Hook | Integrate AI-powered generation into your Git workflow |
-| VS Code Extension | Generate messages directly from the Source Control panel |
+| :--- | :--- |
+| 💻 **CLI** | Generate commit messages directly from your terminal |
+| 🪝 **Git Hook** | Integrate AI-powered generation into your Git workflow |
+| 🧩 **VS Code Extension** | Generate messages directly from the Source Control panel |
 
 ### Supported AI Providers
 
-- OpenAI
-- Anthropic Claude
-- Google Gemini
-- Ollama (local models)
+| Provider | Type |
+| :--- | :--- |
+| OpenAI | Hosted |
+| Anthropic Claude | Hosted |
+| Google Gemini | Hosted |
+| Ollama | Local models |
 
 ---
 
-## Table of Contents
+## 📑 Table of Contents
 
-- [Demo](#demo)
-- [Features](#features)
-- [Architecture](#architecture)
-- [Installation](#installation)
-- [Quick Start](#quick-start)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [Git Hook Integration](#git-hook-integration)
-- [Ignoring Files](#ignoring-files)
-- [Performance](#performance)
-- [Project Structure](#project-structure)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
-## Features
-
-- Supports OpenAI, Claude, Gemini, and Ollama.
-- **Secret Scanner:** Detects accidentally staged API keys or credentials and blocks sending them to the LLM.
-- **OS Keyring Integration:** Stores API keys securely in your OS credential store (macOS Keychain, Windows Credential Manager, Linux Secret Service) instead of plaintext files.
-- Interactive CLI built with Cobra and Survey.
-- Detects ticket IDs from branch names.
-- SHA-256 caching for identical staged diffs.
-- Handles large diffs through chunking and summarization.
-- Can be used as both a CLI and Git hook.
-- Supports `.scribeignore` to skip custom files or patterns from diff analysis.
+- [Demo](#-demo)
+- [Overview](#-overview)
+- [Features](#-features)
+- [Architecture](#-architecture)
+- [Installation](#-installation)
+- [Quick Start](#-quick-start)
+- [Configuration](#-configuration)
+  - [Secret Scanning](#secret-scanning)
+  - [API Key Storage](#api-key-storage)
+- [Usage](#-usage)
+- [Git Hook Integration](#-git-hook-integration)
+- [Ignoring Files](#-ignoring-files)
+- [Performance](#-performance)
+- [Project Structure](#-project-structure)
+- [Contributing](#-contributing)
+- [License](#-license)
 
 ---
 
-## Architecture
+## ✨ Features
+
+| Feature | Description |
+| :--- | :--- |
+| 🤖 **Multi-provider** | Supports OpenAI, Claude, Gemini, and Ollama |
+| 🛡️ **Secret Scanner** | Detects accidentally staged API keys or credentials and blocks sending them to the LLM |
+| 🔐 **OS Keyring Integration** | Stores API keys in your OS credential store (macOS Keychain, Windows Credential Manager, Linux Secret Service) instead of plaintext files |
+| 🖥️ **Interactive CLI** | Built with Cobra and Survey |
+| 🎫 **Ticket detection** | Detects ticket IDs from branch names |
+| ⚡ **Smart caching** | SHA-256 caching for identical staged diffs |
+| 📦 **Large diff handling** | Chunking and summarization for big changes |
+| 🔌 **Flexible usage** | Works as a CLI, a Git hook, and a VS Code extension |
+| 🙈 **`.scribeignore`** | Skip custom files or patterns during diff analysis |
+
+---
+
+## 🏗️ Architecture
 
 Scribe follows a modular architecture that separates user interfaces, Git operations, security, caching, diff processing, and LLM provider integrations.
 
@@ -201,14 +202,16 @@ flowchart TD
 
 ### Architectural Highlights
 
-- **Security First:** Local secret scanning prevents detected credentials from being sent to external LLM providers.
-- **Provider Abstraction:** Supports multiple hosted and local LLM providers through a unified workflow.
-- **Efficient Processing:** SHA-256 caching avoids unnecessary repeated LLM requests for identical staged diffs.
-- **Large Diff Handling:** Chunking and summarization support large code changes.
-- **Developer Experience:** CLI, Git Hooks, and VS Code Extension provide multiple entry points.
-- **Secure Credentials:** API keys can be stored in native operating system credential stores.
+- 🛡️ **Security first:** Local secret scanning prevents detected credentials from being sent to external LLM providers.
+- 🔀 **Provider abstraction:** Multiple hosted and local LLM providers share a unified workflow.
+- ⚡ **Efficient processing:** SHA-256 caching avoids unnecessary repeated LLM requests for identical staged diffs.
+- 📦 **Large diff handling:** Chunking and summarization support large code changes.
+- 🧑‍💻 **Developer experience:** The CLI, Git hook, and VS Code extension provide multiple entry points.
+- 🔐 **Secure credentials:** API keys can be stored in native operating system credential stores.
 
-## Installation
+---
+
+## 📦 Installation
 
 ### Requirements
 
@@ -221,9 +224,7 @@ flowchart TD
 go install github.com/alan-shabrandi/scribe/cmd/scribe@latest
 ```
 
-Make sure your Go binary directory is available in your system PATH.
-
-Verify installation:
+Make sure your Go binary directory is available in your system `PATH`, then verify the installation:
 
 ```bash
 scribe --help
@@ -231,17 +232,15 @@ scribe --help
 
 ### Option 2: Download a Pre-built Binary
 
-Download the latest release for your operating system and architecture:
+[**⬇️ Download the latest release**](https://github.com/alan-shabrandi/scribe/releases/latest)
 
-[**Download Scribe Releases**](https://github.com/alan-shabrandi/scribe/releases/latest)
+| OS | Architectures |
+| :--- | :--- |
+| Linux | AMD64 / ARM64 |
+| Windows | AMD64 / ARM64 |
+| macOS | AMD64 / ARM64 |
 
-Available release targets include:
-
-- Linux: AMD64 / ARM64
-- Windows: AMD64 / ARM64
-- macOS: AMD64 / ARM64
-
-Extract the archive and make the `scribe` binary available in your PATH.
+Extract the archive and make the `scribe` binary available in your `PATH`.
 
 ### Option 3: Build from Source
 
@@ -252,7 +251,9 @@ cd scribe
 go build -o scribe ./cmd/scribe
 ```
 
-## Quick Start
+---
+
+## 🚀 Quick Start
 
 ### 1. Configure your AI provider
 
@@ -263,7 +264,8 @@ scribe config set provider openai
 scribe config set api_key YOUR_API_KEY
 ```
 
-Scribe stores API keys in your operating system's native credential store by default.
+> [!NOTE]
+> Scribe stores API keys in your operating system's native credential store by default.
 
 ### 2. Stage your changes
 
@@ -285,18 +287,15 @@ Scribe analyzes your staged changes and generates commit message candidates.
 scribe generate -c
 ```
 
-The `-c` flag automatically copies the generated commit message to your clipboard.
+> [!TIP]
+> The `-c` flag automatically copies the generated commit message to your clipboard.
 
-### Supported Providers
+Supported providers: **OpenAI**, **Anthropic Claude**, **Google Gemini**, and **Ollama**.
+For advanced provider configuration, see [Configuration](#-configuration).
 
-- OpenAI
-- Anthropic Claude
-- Google Gemini
-- Ollama
+---
 
-For advanced provider configuration, see the [Configuration](#configuration) section.
-
-## Configuration
+## ⚙️ Configuration
 
 Configuration is stored in:
 
@@ -306,29 +305,38 @@ Configuration is stored in:
 
 Common settings:
 
-- `provider`
-- `model`
-- `style`
-- `auto_copy`
-- `secret_scan` (default `true`; see [Secret Scanning](#secret-scanning))
+| Setting | Notes |
+| :--- | :--- |
+| `provider` | The AI provider to use |
+| `model` | The model to use with that provider |
+| `style` | The commit message style |
+| `auto_copy` | Automatically copy the generated message |
+| `secret_scan` | Local secret scanning. Default: `true` (see [Secret Scanning](#secret-scanning)) |
 
-`api_key` is deliberately absent from that list: it is stored outside the config file. See [API Key Storage](#api-key-storage).
+> [!IMPORTANT]
+> `api_key` is deliberately absent from that list: it is stored outside the config file. See [API Key Storage](#api-key-storage).
 
-## Secret Scanning
+Inspect the current configuration (keys are always masked):
 
-Before `scribe generate` sends your staged diff to an LLM provider, it scans the diff locally for credentials. If it finds any, it stops, sends nothing, and lists each offending line with its file, line number, and matching rule. The secret itself is masked in that output.
+```bash
+scribe config show
+```
 
-Detected:
+### Secret Scanning
 
-- AWS access key IDs and secret access keys.
-- GitHub tokens (classic and fine-grained), Slack tokens, and webhook URLs.
-- Generic API keys and tokens assigned to names like `api_key` or `client_secret`.
-- PEM private keys (RSA, DSA, EC, OpenSSH, PGP).
-- Database connection strings with an embedded password (Postgres, MySQL, MongoDB, Redis, AMQP, SQL Server).
+Before `scribe generate` sends your staged diff to an LLM provider, it scans the diff **locally** for credentials. If it finds any, it stops, sends nothing, and lists each offending line with its file, line number, and matching rule. The secret itself is masked in that output.
+
+**Detected:**
+
+- AWS access key IDs and secret access keys
+- GitHub tokens (classic and fine-grained), Slack tokens, and webhook URLs
+- Generic API keys and tokens assigned to names like `api_key` or `client_secret`
+- PEM private keys (RSA, DSA, EC, OpenSSH, PGP)
+- Database connection strings with an embedded password (Postgres, MySQL, MongoDB, Redis, AMQP, SQL Server)
 
 Obvious placeholders such as `${DB_PASSWORD}`, `<your-key>`, or `xxxx` are ignored.
 
-If a finding is a false positive, skip the scan for one run:
+If a finding is a false positive, skip the scan for a single run:
 
 ```bash
 scribe generate --skip-secret-scan
@@ -340,18 +348,15 @@ Or turn it off entirely:
 scribe config set secret_scan false
 ```
 
-Inspect the current configuration (keys are always masked):
+> [!WARNING]
+> Disabling secret scanning means staged credentials can be sent to your LLM provider. Prefer `--skip-secret-scan` for one-off false positives.
 
-```bash
-scribe config show
-```
-
-## API Key Storage
+### API Key Storage
 
 Scribe keeps API keys in your operating system's native credential store instead of in plaintext:
 
 | Platform | Store |
-| -------- | ----- |
+| :--- | :--- |
 | macOS | Keychain |
 | Windows | Credential Manager |
 | Linux | Secret Service (GNOME Keyring, KWallet, ...) |
@@ -375,28 +380,34 @@ scribe config keyring migrate
 scribe config keyring delete openai
 ```
 
-### Where Scribe looks for a key
+#### Where Scribe looks for a key
 
 Highest precedence first:
 
-1. `SCRIBE_API_KEY` — a deliberate per-shell override.
-2. `api_key` in `~/.scribe.yaml` — plaintext, but explicit, so editing the file always has the effect you expect.
-3. The OS credential store, keyed by provider.
-4. The provider's own variable: `OPENAI_API_KEY` or `GEMINI_API_KEY`.
+1. **`SCRIBE_API_KEY`**: a deliberate per-shell override.
+2. **`api_key` in `~/.scribe.yaml`**: plaintext, but explicit, so editing the file always has the effect you expect.
+3. **The OS credential store**, keyed by provider.
+4. **The provider's own variable**: `OPENAI_API_KEY` or `GEMINI_API_KEY`.
 
-Because the config file outranks the credential store, `scribe config set api_key` removes a plaintext `api_key` from `~/.scribe.yaml` after storing the new key, so the old one cannot keep being used silently.
+> [!NOTE]
+> Because the config file outranks the credential store, `scribe config set api_key` removes a plaintext `api_key` from `~/.scribe.yaml` after storing the new key, so the old one cannot keep being used silently.
 
-### When the credential store is not available
+#### When the credential store is not available
 
-Headless Linux machines, containers, and CI runners often have no Secret Service running. Scribe does not fail there: it falls through to the environment variables above, and `scribe config keyring status` explains what it found. To write a key to the config file anyway:
+Headless Linux machines, containers, and CI runners often have no Secret Service running. Scribe does not fail there: it falls through to the environment variables above, and `scribe config keyring status` explains what it found.
+
+To write a key to the config file anyway:
 
 ```bash
 scribe config set api_key YOUR_API_KEY --plaintext
 ```
 
-That file is written with `0600` permissions, but it is still plaintext — anything able to read it can read the key.
+> [!WARNING]
+> The file is written with `0600` permissions, but it is still plaintext. Anything able to read it can read the key.
 
-## Usage
+---
+
+## 🧭 Usage
 
 ### CLI
 
@@ -411,13 +422,17 @@ scribe config --help
 
 ### VS Code Extension
 
-Once the extension is installed, you can:
+Install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=alan-shabrandi.scribe-vscode), then use any of the following:
 
-- Press `Ctrl+Alt+C` (`Cmd+Alt+C` on macOS).
-- Click the Scribe button in the Source Control panel.
-- Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run `Scribe: Generate Commit Message`.
+| Action | How |
+| :--- | :--- |
+| Keyboard shortcut | `Ctrl+Alt+C` (`Cmd+Alt+C` on macOS) |
+| Source Control panel | Click the **Scribe** button |
+| Command Palette | `Ctrl+Shift+P` / `Cmd+Shift+P` → `Scribe: Generate Commit Message` |
 
-## Git Hook Integration
+---
+
+## 🪝 Git Hook Integration
 
 Install the hook:
 
@@ -431,9 +446,11 @@ Remove the hook:
 scribe hook uninstall
 ```
 
-## Ignoring Files
+---
 
-You can create a `.scribeignore` file in the root of your repository to ignore specific files or patterns from being processed by Scribe (similar to `.gitignore`):
+## 🙈 Ignoring Files
+
+Create a `.scribeignore` file in the root of your repository to exclude specific files or patterns from being processed by Scribe (similar to `.gitignore`):
 
 ```text
 # Ignore lockfiles and generated files
@@ -442,7 +459,9 @@ docs/*.md
 vendor/
 ```
 
-## Performance
+---
+
+## ⚡ Performance
 
 Scribe caches responses for identical staged diffs using SHA-256, reducing unnecessary LLM requests.
 
@@ -452,28 +471,34 @@ Cache location:
 ~/.scribe_cache.json
 ```
 
-## Project Structure
+---
+
+## 🗂️ Project Structure
 
 ```text
 scribe/
-├── cmd/                 # CLI entry points
-├── internal/            # Core logic
+├── cmd/                  # CLI entry points
+├── internal/             # Core logic
 │   ├── config/           # Configuration management
 │   ├── git/              # Git operations
 │   ├── llm/              # LLM provider integrations
-│   ├── secrets/          # OS Keyring integration
+│   ├── secrets/          # OS keyring integration
 │   └── secretscan/       # Local secret scanning logic
-├── vscode-extension/    # VS Code extension source
+├── vscode-extension/     # VS Code extension source
 ├── go.mod
 └── README.md
 ```
 
-## Contributing
+---
+
+## 🤝 Contributing
 
 Issues and pull requests are welcome.
 
-If Scribe is useful to you, consider giving the repository a star.
+If Scribe is useful to you, consider giving the repository a ⭐.
 
-## License
+---
 
-Released under the MIT License.
+## 📄 License
+
+Released under the [MIT License](LICENSE).
