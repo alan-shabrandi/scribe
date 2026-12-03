@@ -16,7 +16,20 @@
   <img src="https://img.shields.io/github/license/alan-shabrandi/scribe?style=flat-square" alt="MIT License"/>
   <a href="https://marketplace.visualstudio.com/items?itemName=alan-shabrandi.scribe-vscode">
     <img src="https://img.shields.io/visual-studio-marketplace/v/alan-shabrandi.scribe-vscode?style=flat-square&label=VS%20Code%20Extension" alt="VS Code Marketplace Version"/>
+  </a>  
+  <a href="https://github.com/alan-shabrandi/scribe/actions/workflows/ci.yml">
+    <img
+      src="https://github.com/alan-shabrandi/scribe/actions/workflows/ci.yml/badge.svg?branch=main"
+      alt="CI Status"
+    />
   </a>
+  <a href="https://github.com/alan-shabrandi/scribe/actions/workflows/release.yml">
+    <img
+      src="https://github.com/alan-shabrandi/scribe/actions/workflows/release.yml/badge.svg"
+      alt="Release Status"
+    />
+  </a>
+
 </p>
 
 <p align="center">
