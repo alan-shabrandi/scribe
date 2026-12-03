@@ -211,6 +211,33 @@ cd scribe
 go build -o scribe ./cmd/scribe
 ```
 
+
+## Demo
+
+### CLI Workflow
+
+Generate AI-powered commit messages directly from your terminal.
+
+<p align="center">
+  <img
+    src="docs/demo.gif"
+    alt="Scribe CLI generating and committing AI-powered Git messages"
+    width="850"
+  />
+</p>
+
+### Git Hook Integration
+
+Automatically generate commit messages as part of your Git workflow.
+
+<p align="center">
+  <img
+    src="docs/demo-hook.gif"
+    alt="Scribe Git hook integration with interactive commit selection"
+    width="850"
+  />
+</p>
+
 ## Quick Start
 
 ### 1. Configure your AI provider
