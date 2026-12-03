@@ -1,4 +1,3 @@
-```markdown
 <h1 align="center">Scribe</h1>
 
 <p align="center">
@@ -478,4 +477,3 @@ If Scribe is useful to you, consider giving the repository a star.
 ## License
 
 Released under the MIT License.
-```
